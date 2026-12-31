@@ -1,0 +1,10 @@
+/*
+ * @fullstackcolombia/react-document-scanner
+ * Override any --rds-* variable on .rds-root (or your own class) to restyle the scanner.
+ * `:where` keeps the specificity of the theme at zero so your rules win.
+ */
+@import './styles/theme.css';
+@import './styles/controls.css';
+@import './styles/camera.css';
+@import './styles/editor.css';
+@import './styles/pages.css';

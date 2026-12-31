@@ -1,0 +1,115 @@
+/* Theme variables, box model and the frame of the component. */
+:where(.rds-root) {
+  --rds-bg: #ffffff;
+  --rds-surface: #f6f8fa;
+  --rds-fg: #1f2328;
+  --rds-muted: #59636e;
+  --rds-border: #d0d7de;
+  --rds-accent: #1d4ed8;
+  --rds-accent-fg: #ffffff;
+  --rds-danger: #b42318;
+  --rds-warning: #92400e;
+  --rds-warning-fg: #ffffff;
+  /* Controls floating over the video keep one look in both themes. */
+  --rds-hud-bg: rgb(0 0 0 / 66%);
+  --rds-hud-fg: #ffffff;
+  --rds-radius: 10px;
+  --rds-gap: 8px;
+
+  /* The padding and border count inside the width, or the component overflows its box. */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-gap);
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+  container: rds / inline-size;
+  border: 1px solid var(--rds-border);
+  border-radius: var(--rds-radius);
+  background: var(--rds-bg);
+  color: var(--rds-fg);
+  font:
+    14px/1.4 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color-scheme: light;
+}
+
+:where(.rds-root[data-theme='dark']) {
+  --rds-bg: #15181d;
+  --rds-surface: #1c2027;
+  --rds-fg: #e6edf3;
+  --rds-muted: #9aa4b2;
+  --rds-border: #30363d;
+  --rds-accent: #6ea8ff;
+  --rds-accent-fg: #0b1220;
+  --rds-danger: #ff8589;
+  --rds-warning: #fbbf24;
+  --rds-warning-fg: #1f1300;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.rds-root[data-theme='auto']) {
+    --rds-bg: #15181d;
+    --rds-surface: #1c2027;
+    --rds-fg: #e6edf3;
+    --rds-muted: #9aa4b2;
+    --rds-border: #30363d;
+    --rds-accent: #6ea8ff;
+    --rds-accent-fg: #0b1220;
+    --rds-danger: #ff8589;
+    --rds-warning: #fbbf24;
+    --rds-warning-fg: #1f1300;
+    color-scheme: dark;
+  }
+}
+
+.rds-root *,
+.rds-root *::before,
+.rds-root *::after {
+  box-sizing: border-box;
+}
+
+.rds-root [hidden] {
+  display: none;
+}
+
+.rds-root p {
+  margin: 0;
+}
+
+/* Takes the free height when the component has one, and scrolls if it is not enough. */
+.rds-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+.rds-body > * {
+  flex: 1 0 auto;
+}
+
+/* These give up height when the component has a fixed one; the others never shrink. */
+.rds-body > .rds-camera,
+.rds-body > .rds-editor,
+.rds-body > .rds-review {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.rds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

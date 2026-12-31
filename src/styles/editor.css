@@ -1,0 +1,116 @@
+/* Corner review. */
+.rds-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rds-gap);
+}
+
+/*
+ * Area where the photo has to fit whole, in width and height. Its height follows the photo when
+ * the component has no fixed one, and shrinks otherwise. The padding leaves room for the handles
+ * of corners lying on the edge.
+ */
+.rds-editor-fit {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  height: min(70vh, calc((100cqw - 48px) / var(--rds-photo-ratio) + 48px));
+  min-height: 96px;
+  padding: 24px;
+  container-type: size;
+}
+
+.rds-editor-stage {
+  position: relative;
+  flex: none;
+  width: min(100cqw, 100cqh * var(--rds-photo-ratio));
+  aspect-ratio: var(--rds-photo-ratio);
+  touch-action: none;
+  user-select: none;
+}
+
+.rds-editor-photo,
+.rds-editor-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rds-editor-outline polygon {
+  fill: var(--rds-accent);
+  fill-opacity: 0.15;
+  stroke: var(--rds-accent);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Dark casing, so that the outline is visible over a photo of any colour. */
+.rds-editor-outline {
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.rds-handle {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  cursor: grab;
+}
+
+.rds-handle::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--rds-accent);
+  box-shadow: 0 0 0 1px #000;
+}
+
+.rds-loupe {
+  position: absolute;
+  top: 8px;
+  width: 120px;
+  height: 120px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background-color: #000;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 50%);
+  pointer-events: none;
+}
+
+.rds-loupe::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--rds-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.rds-loupe-left {
+  left: 8px;
+}
+
+.rds-loupe-right {
+  right: 8px;
+}
+
+/* Stays reachable if even the smallest photo does not fit. */
+.rds-editor > .rds-toolbar {
+  position: sticky;
+  bottom: 0;
+  padding: 4px 0;
+  background: var(--rds-bg);
+}
